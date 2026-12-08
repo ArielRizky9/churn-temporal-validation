@@ -1,0 +1,235 @@
+{
+  "seed": 42,
+  "target": "Churn (1 = no valid purchase in the 90 days after the cutoff)",
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary",
+    "AvgPurchaseInterval",
+    "MedianPurchaseInterval",
+    "StdPurchaseInterval",
+    "UniqueProducts",
+    "TotalQuantity",
+    "AvgOrderValue",
+    "AvgQtyPerInvoice",
+    "CancelledInvoices",
+    "CancellationRatio",
+    "ActiveMonths",
+    "MonthlyPurchaseFreq",
+    "TenureDays",
+    "InvoicesLast90d",
+    "PurchaseTrend",
+    "RecencyToIntervalRatio"
+  ],
+  "views": {
+    "full": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "AvgPurchaseInterval",
+      "MedianPurchaseInterval",
+      "StdPurchaseInterval",
+      "UniqueProducts",
+      "TotalQuantity",
+      "AvgOrderValue",
+      "AvgQtyPerInvoice",
+      "CancelledInvoices",
+      "CancellationRatio",
+      "ActiveMonths",
+      "MonthlyPurchaseFreq",
+      "TenureDays",
+      "InvoicesLast90d",
+      "PurchaseTrend",
+      "RecencyToIntervalRatio"
+    ],
+    "reduced": [
+      "Recency",
+      "Frequency",
+      "Monetary",
+      "MedianPurchaseInterval",
+      "StdPurchaseInterval",
+      "UniqueProducts",
+      "AvgOrderValue",
+      "CancellationRatio",
+      "TenureDays",
+      "InvoicesLast90d",
+      "PurchaseTrend",
+      "RecencyToIntervalRatio"
+    ]
+  },
+  "log1p_features": [
+    "Recency",
+    "Frequency",
+    "Monetary",
+    "AvgPurchaseInterval",
+    "MedianPurchaseInterval",
+    "StdPurchaseInterval",
+    "UniqueProducts",
+    "TotalQuantity",
+    "AvgOrderValue",
+    "AvgQtyPerInvoice",
+    "CancelledInvoices",
+    "ActiveMonths",
+    "MonthlyPurchaseFreq",
+    "TenureDays",
+    "InvoicesLast90d",
+    "RecencyToIntervalRatio"
+  ],
+  "libraries": {
+    "sklearn": "1.6.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  },
+  "rows": {
+    "train": 16882,
+    "validation": 4316,
+    "refit": 29813
+  },
+  "validation_prevalence": 0.6334569045412419,
+  "models": {
+    "logistic_regression": {
+      "params": {
+        "C": 10,
+        "class_weight": "balanced",
+        "view": "reduced"
+      },
+      "columns": [
+        "Recency",
+        "Frequency",
+        "Monetary",
+        "MedianPurchaseInterval",
+        "StdPurchaseInterval",
+        "UniqueProducts",
+        "AvgOrderValue",
+        "CancellationRatio",
+        "TenureDays",
+        "InvoicesLast90d",
+        "PurchaseTrend",
+        "RecencyToIntervalRatio"
+      ],
+      "validation_AP": 0.848214881930893,
+      "validation_AP_CI": [
+        0.8322816536564358,
+        0.8633466948227764
+      ],
+      "train_file": "logistic_regression_train.joblib",
+      "refit_file": "logistic_regression_refit.joblib"
+    },
+    "random_forest": {
+      "params": {
+        "n_estimators": 200,
+        "min_samples_leaf": 20,
+        "max_features": "sqrt",
+        "max_depth": 6,
+        "class_weight": "balanced_subsample"
+      },
+      "columns": [
+        "Recency",
+        "Frequency",
+        "Monetary",
+        "AvgPurchaseInterval",
+        "MedianPurchaseInterval",
+        "StdPurchaseInterval",
+        "UniqueProducts",
+        "TotalQuantity",
+        "AvgOrderValue",
+        "AvgQtyPerInvoice",
+        "CancelledInvoices",
+        "CancellationRatio",
+        "ActiveMonths",
+        "MonthlyPurchaseFreq",
+        "TenureDays",
+        "InvoicesLast90d",
+        "PurchaseTrend",
+        "RecencyToIntervalRatio"
+      ],
+      "validation_AP": 0.8505821745130898,
+      "validation_AP_CI": [
+        0.8360350213166897,
+        0.865675834557357
+      ],
+      "train_file": "random_forest_train.joblib",
+      "refit_file": "random_forest_refit.joblib"
+    },
+    "xgboost": {
+      "params": {
+        "subsample": 0.7,
+        "scale_pos_weight": 0.5251603577558949,
+        "reg_lambda": 20,
+        "n_estimators": 200,
+        "min_child_weight": 20,
+        "max_depth": 4,
+        "learning_rate": 0.02,
+        "colsample_bytree": 0.8
+      },
+      "columns": [
+        "Recency",
+        "Frequency",
+        "Monetary",
+        "AvgPurchaseInterval",
+        "MedianPurchaseInterval",
+        "StdPurchaseInterval",
+        "UniqueProducts",
+        "TotalQuantity",
+        "AvgOrderValue",
+        "AvgQtyPerInvoice",
+        "CancelledInvoices",
+        "CancellationRatio",
+        "ActiveMonths",
+        "MonthlyPurchaseFreq",
+        "TenureDays",
+        "InvoicesLast90d",
+        "PurchaseTrend",
+        "RecencyToIntervalRatio"
+      ],
+      "validation_AP": 0.8501609124143227,
+      "validation_AP_CI": [
+        0.8354017658727353,
+        0.8647786540078365
+      ],
+      "train_file": "xgboost_train.joblib",
+      "refit_file": "xgboost_refit.joblib"
+    },
+    "lightgbm": {
+      "params": {
+        "subsample": 0.7,
+        "reg_lambda": 5,
+        "num_leaves": 7,
+        "n_estimators": 200,
+        "min_child_samples": 20,
+        "learning_rate": 0.02,
+        "colsample_bytree": 0.8,
+        "class_weight": "balanced"
+      },
+      "columns": [
+        "Recency",
+        "Frequency",
+        "Monetary",
+        "AvgPurchaseInterval",
+        "MedianPurchaseInterval",
+        "StdPurchaseInterval",
+        "UniqueProducts",
+        "TotalQuantity",
+        "AvgOrderValue",
+        "AvgQtyPerInvoice",
+        "CancelledInvoices",
+        "CancellationRatio",
+        "ActiveMonths",
+        "MonthlyPurchaseFreq",
+        "TenureDays",
+        "InvoicesLast90d",
+        "PurchaseTrend",
+        "RecencyToIntervalRatio"
+      ],
+      "validation_AP": 0.8494794225722657,
+      "validation_AP_CI": [
+        0.8344660032435737,
+        0.8638943878686371
+      ],
+      "train_file": "lightgbm_train.joblib",
+      "refit_file": "lightgbm_refit.joblib"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "lookback_days": 365,
+  "horizon_days": 90,
+  "observation_window": "[cutoff - lookback, cutoff)",
+  "prediction_window": "[cutoff, cutoff + horizon)",
+  "cutoffs": [
+    "2010-12-01",
+    "2011-01-01",
+    "2011-02-01",
+    "2011-03-01",
+    "2011-04-01",
+    "2011-05-01",
+    "2011-06-01",
+    "2011-07-01",
+    "2011-08-01",
+    "2011-09-01"
+  ],
+  "data_start": "2009-12-01 07:45:00",
+  "data_end": "2011-12-09 12:50:00",
+  "last_complete_day_end": "2011-12-09 00:00:00",
+  "valid_purchase_rule": "purchase invoice not fully reversed on or before the evaluation date (cutoff for population, label window end for label)",
+  "reversal_matching": "line-level: same CustomerID, StockCode, quantity; latest earlier purchase line; each line matched once",
+  "random_seed": 42
+}

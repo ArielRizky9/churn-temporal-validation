@@ -1,0 +1,19 @@
+Feature,Group,Definition,Formula,Rationale
+Recency,RFM,Days since the last valid purchase before the cutoff,(cutoff - last valid invoice date) in days,"Core churn signal: the longer the silence, the less likely a return"
+Frequency,RFM,Number of valid purchase invoices in the observation window,count of distinct valid InvoiceNo,Engaged customers buy more often (see Phase 3 churn by frequency)
+Monetary,RFM,Gross value of valid purchase invoices in the window (GBP); partial reversals are not netted,sum of Quantity x UnitPrice for invoices not fully reversed as of cutoff,"Spend level, separates wholesale from small buyers"
+AvgPurchaseInterval,Purchase behavior,Mean days between consecutive purchase days,mean of day-to-day gaps between distinct purchase days; NaN with fewer than 2 purchase days,Customer's own buying rhythm
+MedianPurchaseInterval,Purchase behavior,Median days between consecutive purchase days,median of the same gaps,Rhythm that is robust to outlier gaps
+StdPurchaseInterval,Purchase behavior,Standard deviation of the gaps,sample std of the same gaps; NaN with fewer than 2 gaps,Regularity: irregular buyers are harder to read
+UniqueProducts,Purchase behavior,Distinct StockCodes bought in the window,nunique(StockCode) over valid invoices,Breadth of relationship with the catalogue
+TotalQuantity,Purchase behavior,Units bought in the window,sum of Quantity over valid invoices,"Volume, distinguishes bulk buyers"
+AvgOrderValue,Purchase behavior,Average value per valid invoice (GBP),Monetary / Frequency (Frequency >= 1 by construction),Typical basket size
+AvgQtyPerInvoice,Purchase behavior,Average units per valid invoice,TotalQuantity / Frequency,Typical order size in units
+CancelledInvoices,Cancellation,Cancellation invoices in the window,count of distinct cancellation InvoiceNo dated before the cutoff,Dissatisfaction or ordering problems
+CancellationRatio,Cancellation,Share of the customer's invoices that are cancellations,CancelledInvoices / (all purchase invoices in window + CancelledInvoices); 0 when the denominator is 0,Normalizes cancellations by activity
+ActiveMonths,Behavior,Calendar months with at least one valid purchase,nunique of year-month of valid invoices,Consistency of activity over the year
+MonthlyPurchaseFreq,Behavior,Valid invoices per month of tenure,"Frequency / max(TenureDays / 30.4375, 1)","Purchase intensity, tenure floored at one month to avoid inflation"
+TenureDays,Behavior,Days between first valid purchase in the window and the cutoff,(cutoff - first valid invoice date) in days,How long the customer has been visible in the window
+InvoicesLast90d,Behavior,Valid invoices in the 90 days before the cutoff,"count in [cutoff - 90d, cutoff)",Recent intensity on the same scale as the churn horizon (added)
+PurchaseTrend,Behavior,Change in invoice count: last 90 days vs the 90 days before,"(a - b) / (a + b) with a = last 90d, b = previous 90d; 0 when a + b = 0","Bounded in [-1, 1], no division by zero; a customer new in the window gets a positive trend"
+RecencyToIntervalRatio,Behavior,How overdue the customer is relative to their own rhythm,Recency / AvgPurchaseInterval; NaN when the interval is NaN,Added because Phase 3 showed long-cycle customers inflate churn labels

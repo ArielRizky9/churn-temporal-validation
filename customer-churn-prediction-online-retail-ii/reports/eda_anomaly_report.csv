@@ -1,0 +1,9 @@
+,rows,pct_of_total
+Cancellation invoices (prefix C),19494,1.8263565339511754
+Quantity < 0,22950,2.1501427338760375
+Quantity < 0 and NOT cancellation,3457,0.32387988806141443
+Quantity == 0,0,0.0
+UnitPrice < 0,5,0.0004684406827616639
+UnitPrice == 0,6202,0.5810538228975679
+Cancellation with Quantity > 0,1,9.36881365523328e-05
+Non-product StockCodes (Phase 2 list),5811,0.5444217615056058

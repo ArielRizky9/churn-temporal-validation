@@ -1,0 +1,29 @@
+{
+  "rule": "a snapshot may train a model evaluated at cutoff e only if cutoff + 90 days <= e",
+  "plan": {
+    "train": [
+      "2010-12-01",
+      "2011-01-01",
+      "2011-02-01",
+      "2011-03-01"
+    ],
+    "validation": [
+      "2011-06-01"
+    ],
+    "test": [
+      "2011-09-01"
+    ]
+  },
+  "optional_refit_cutoffs": [
+    "2010-12-01",
+    "2011-01-01",
+    "2011-02-01",
+    "2011-03-01",
+    "2011-04-01",
+    "2011-05-01",
+    "2011-06-01"
+  ],
+  "tuning": "single validation snapshot; optional embargo-valid stability fold: train 2010-12-01 -> evaluate 2011-03-01",
+  "test_policy": "test labels are never used for model selection, tuning or threshold choice",
+  "random_seed": 42
+}

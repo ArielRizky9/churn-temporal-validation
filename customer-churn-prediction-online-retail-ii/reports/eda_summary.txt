@@ -1,0 +1,10 @@
+rows_total: 1067371
+date_min: 2009-12-01 07:45:00
+date_max: 2011-12-09 12:50:00
+missing_customerid_rows: 243007
+dup_redundant_rows: 34335
+no_customer_revenue_share: 0.1308
+unique_customers: 5942
+unique_products: 5305
+unique_invoices: 53628
+unique_countries: 43

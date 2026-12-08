@@ -1,0 +1,19 @@
+Feature,Group,MissingPct,UnivariateAUC,HigherValueMeans,MaxAbsSpearman,MostCorrelatedWith,VIF,Flag
+Frequency,RFM,0.0,0.7695510514352233,less churn,0.9605646062017148,ActiveMonths,219.91256528518946,redundancy flag
+ActiveMonths,Behavior,0.0,0.7662045439848196,less churn,0.9605646062017148,Frequency,19.943493604109275,redundancy flag
+Monetary,RFM,0.0,0.7580299479531122,less churn,0.9367233645691226,TotalQuantity,45213.68783488244,redundancy flag
+TotalQuantity,Purchase behavior,0.0,0.7458942115544802,less churn,0.9367233645691226,Monetary,53934.6913434754,redundancy flag
+MonthlyPurchaseFreq,Behavior,0.0,0.721924506920969,less churn,0.7926355542209155,Recency,23.292075467774033,redundancy flag
+InvoicesLast90d,Behavior,0.0,0.7070570980271896,less churn,0.8634609724458208,Recency,9.618432970373435,
+UniqueProducts,Purchase behavior,0.0,0.7048719869361133,less churn,0.7400513403320493,Monetary,2.1613326000513364,
+Recency,RFM,0.0,0.6989533088015829,more churn,0.8634609724458208,InvoicesLast90d,5.628582925106317,
+CancelledInvoices,Cancellation,0.0,0.6532624119350063,less churn,0.9460385582959059,CancellationRatio,8.901659380181732,redundancy flag
+TenureDays,Behavior,0.0,0.6412024322914968,less churn,0.5876077949658652,ActiveMonths,10.929392673424786,redundancy flag
+AvgPurchaseInterval,Purchase behavior,37.0906624251497,0.616094449192441,more churn,0.9608265216853049,MedianPurchaseInterval,22.89023916357372,redundancy flag
+MedianPurchaseInterval,Purchase behavior,37.0906624251497,0.6154398048355548,more churn,0.9608265216853049,AvgPurchaseInterval,17.31351755756007,redundancy flag
+AvgOrderValue,Purchase behavior,0.0,0.6007436548530629,less churn,0.8314101277758408,AvgQtyPerInvoice,15615.303417542567,redundancy flag
+CancellationRatio,Cancellation,0.0,0.5991141891384381,less churn,0.9460385582959059,CancelledInvoices,5.686605536916985,redundancy flag
+AvgQtyPerInvoice,Purchase behavior,0.0,0.5845005253551075,less churn,0.8314101277758408,AvgOrderValue,23899.17584167337,redundancy flag
+StdPurchaseInterval,Purchase behavior,56.76927395209581,0.563190388700303,more churn,0.6668621742431764,AvgPurchaseInterval,1.600385521736053,
+RecencyToIntervalRatio,Behavior,37.0906624251497,0.547350660620818,more churn,0.766476712851461,Recency,5.325404645484182,
+PurchaseTrend,Behavior,0.0,0.5163250406637923,less churn,0.6148023548193425,InvoicesLast90d,2.9071014698846214,

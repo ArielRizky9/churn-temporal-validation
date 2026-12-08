@@ -1,0 +1,75 @@
+{
+  "selected_model": "random_forest",
+  "variant": "train-only",
+  "model_file": "random_forest_train.joblib",
+  "columns": [
+    "Recency",
+    "Frequency",
+    "Monetary",
+    "AvgPurchaseInterval",
+    "MedianPurchaseInterval",
+    "StdPurchaseInterval",
+    "UniqueProducts",
+    "TotalQuantity",
+    "AvgOrderValue",
+    "AvgQtyPerInvoice",
+    "CancelledInvoices",
+    "CancellationRatio",
+    "ActiveMonths",
+    "MonthlyPurchaseFreq",
+    "TenureDays",
+    "InvoicesLast90d",
+    "PurchaseTrend",
+    "RecencyToIntervalRatio"
+  ],
+  "calibration": {
+    "use_platt": true,
+    "a": 1.1700583546607717,
+    "b": 0.32517982163800635
+  },
+  "selection": {
+    "candidates": [
+      "logistic_regression",
+      "random_forest",
+      "xgboost",
+      "lightgbm"
+    ],
+    "min_final_logloss": 0.5031463413704689,
+    "tied_within_0.002": [
+      "random_forest",
+      "xgboost",
+      "lightgbm"
+    ],
+    "bootstrap_resamples": 2000,
+    "seed": 42
+  },
+  "policies": {
+    "A_budget_fraction": 0.2,
+    "A_all": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "B_target_recall": 0.8,
+    "B_score_thresholds": {
+      "0.7": 0.699608601116239,
+      "0.8": 0.6087687503170194,
+      "0.9": 0.485500391063048
+    },
+    "C_headline_cost_ratio": 0.5,
+    "C_cost_ratios": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ]
+  },
+  "validation": {
+    "prevalence": 0.6334569045412419,
+    "PR_AUC": 0.8505821745130898,
+    "final_LogLoss": 0.5042778341008567
+  },
+  "test_policy": "evaluate only the selected model, the baselines and the refit sensitivity check, once"
+}
